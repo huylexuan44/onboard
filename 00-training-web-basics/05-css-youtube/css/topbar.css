@@ -1,0 +1,227 @@
+/* Masthead: hamburger, logo Học + YouTube, tìm kiếm, icon phải */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 4px;
+  background: var(--yt-bg);
+  border-bottom: 1px solid var(--yt-border);
+  box-shadow: var(--yt-masthead-shadow);
+}
+
+.topbar__start {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.topbar__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  max-width: 640px;
+  margin: 0 8px 0 20px;
+  gap: 12px;
+}
+
+.topbar__end {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Học (nhãn học tập) + logo YouTube chuẩn You / Tube */
+.yt-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+.yt-brand:hover {
+  background: var(--yt-hover);
+}
+
+.yt-brand__study {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--yt-text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.yt-brand__logo {
+  display: inline-flex;
+  align-items: center;
+  background: var(--yt-red);
+  color: #fff;
+  padding: 6px 10px 5px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.yt-brand__you {
+  font-weight: 700;
+}
+
+.yt-brand__tube {
+  font-weight: 400;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--yt-text);
+  padding: 0;
+}
+
+.icon-btn:hover {
+  background: var(--yt-hover);
+}
+
+.icon-btn--round {
+  background: var(--yt-active-nav);
+}
+
+.icon-btn--round:hover {
+  background: #e8e8e8;
+}
+
+.icon-btn svg {
+  display: block;
+  opacity: 0.9;
+}
+
+.menu-btn {
+  cursor: pointer;
+}
+
+.icon-btn__bars,
+.icon-btn__bars::before,
+.icon-btn__bars::after {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--yt-text);
+  border-radius: 1px;
+  position: relative;
+}
+
+.icon-btn__bars::before,
+.icon-btn__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.icon-btn__bars::before {
+  top: -6px;
+}
+
+.icon-btn__bars::after {
+  top: 6px;
+}
+
+.search {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: 40px;
+}
+
+.search__grow {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--yt-border-input);
+  border-right: none;
+  border-radius: 40px 0 0 40px;
+  background: var(--yt-bg);
+  padding-left: 16px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.search__grow:focus-within {
+  border-color: #1c62b9;
+}
+
+.search__input {
+  flex: 1;
+  border: none;
+  font: 400 16px Roboto, Arial, sans-serif;
+  min-width: 0;
+  background: transparent;
+}
+
+.search__input::placeholder {
+  color: #888;
+  opacity: 1;
+}
+
+.search__input:focus {
+  outline: none;
+}
+
+.search__submit {
+  width: 64px;
+  flex-shrink: 0;
+  border: 1px solid var(--yt-border-input);
+  border-radius: 0 40px 40px 0;
+  background: var(--yt-search-btn);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yt-text-secondary);
+}
+
+.search__submit:hover {
+  background: #efefef;
+}
+
+.search__svg {
+  opacity: 0.55;
+}
+
+.mic-btn {
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #065fd4;
+  color: #fff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 14px Roboto, Arial, sans-serif;
+  cursor: pointer;
+  margin-left: 8px;
+}

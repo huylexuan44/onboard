@@ -1,0 +1,8 @@
+{
+  "name": "00-training-web-basics",
+  "private": true,
+  "description": "Lộ trình HTML/CSS/JS cơ bản — mở từng bài trong trình duyệt",
+  "scripts": {
+    "start": "npx --yes serve . -l 8080"
+  }
+}

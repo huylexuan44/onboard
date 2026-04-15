@@ -1,0 +1,8 @@
+{
+  "name": "todoapp-03-frontend-vanilla-js",
+  "private": true,
+  "description": "Todo UI — HTML/CSS/JS thuần, gọi REST /api/todos",
+  "scripts": {
+    "dev": "npx --yes serve . -l 5500"
+  }
+}

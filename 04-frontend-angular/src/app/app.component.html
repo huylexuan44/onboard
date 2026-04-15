@@ -1,0 +1,45 @@
+<div class="page">
+  <header class="header">
+    <h1>Todo</h1>
+    <p class="sub">Express + TypeScript · Angular</p>
+  </header>
+
+  @if (error()) {
+    <div class="banner" role="alert">{{ error() }}</div>
+  }
+
+  <form class="add" (ngSubmit)="addTodo()">
+    <input
+      name="title"
+      [(ngModel)]="newTitle"
+      placeholder="Việc cần làm…"
+      autocomplete="off"
+      class="input"
+    />
+    <button type="submit" class="btn primary" [disabled]="!newTitle.trim()">Thêm</button>
+  </form>
+
+  @if (loading()) {
+    <p class="muted">Đang tải…</p>
+  } @else if (todos().length === 0) {
+    <p class="muted">Chưa có todo. Thêm một việc ở trên.</p>
+  } @else {
+    <ul class="list">
+      @for (todo of todos(); track todo.id) {
+        <li class="item" [class.done]="todo.completed">
+          <label class="row">
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="toggleTodo(todo)"
+            />
+            <span class="title">{{ todo.title }}</span>
+          </label>
+          <button type="button" class="btn ghost" (click)="removeTodo(todo.id)" aria-label="Xóa">
+            ×
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

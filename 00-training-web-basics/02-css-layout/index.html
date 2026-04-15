@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bài 02 — Layout & CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--
+      Bài 02: tách CSS ra file riêng (styles.css).
+      Học: biến CSS, Flexbox, khoảng cách, responsive.
+    -->
+
+    <div class="page">
+      <header class="header">
+        <h1 class="logo">Layout Flexbox</h1>
+        <nav class="nav">
+          <a href="#">Mục A</a>
+          <a href="#">Mục B</a>
+        </nav>
+      </header>
+
+      <main class="main">
+        <section class="hero">
+          <h2>Khối hero</h2>
+          <p>Thu nhỏ cửa sổ trình duyệt — bố cục sẽ xếp dọc trên màn hình hẹp.</p>
+        </section>
+
+        <section class="cards">
+          <!-- Flex + wrap: các thẻ tự xuống dòng khi không đủ chỗ -->
+          <article class="card">
+            <h3>Card 1</h3>
+            <p>Nội dung ngắn.</p>
+          </article>
+          <article class="card">
+            <h3>Card 2</h3>
+            <p>Nội dung ngắn.</p>
+          </article>
+          <article class="card">
+            <h3>Card 3</h3>
+            <p>Nội dung ngắn.</p>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">Footer — dùng màu từ biến CSS <code>--footer-bg</code></footer>
+    </div>
+  </body>
+</html>

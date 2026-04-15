@@ -1,0 +1,74 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-todoapp-spring-api",
+    "name": "TodoApp — 05-backend-spring API",
+    "description": "REST `/api/todos` (Spring Boot, port mặc định 3000).\n\nSau **Create todo**, copy `id` từ response vào biến collection **todoId** để gọi PATCH/DELETE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "todoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List todos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/todos",
+        "description": "Trả về mảng todo, mới nhất trước."
+      }
+    },
+    {
+      "name": "Create todo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Việc mẫu từ Postman\",\n  \"completed\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/todos",
+        "description": "`title` bắt buộc (chuỗi không rỗng). `completed` tùy chọn."
+      }
+    },
+    {
+      "name": "Update todo (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Đã đổi tiêu đề\",\n  \"completed\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/todos/{{todoId}}",
+        "description": "Đặt biến **todoId** (UUID). Có thể gửi chỉ `title` hoặc chỉ `completed`."
+      }
+    },
+    {
+      "name": "Delete todo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/todos/{{todoId}}",
+        "description": "204 No Content khi thành công."
+      }
+    }
+  ]
+}

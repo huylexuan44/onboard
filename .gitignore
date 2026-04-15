@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Env / secrets (giữ .env.example nếu có)
+.env
+.env.*
+!.env.example
+
+# Build / compile output
+dist/
+out-tsc/
+target/
+*.class
+
+# Angular
+.angular/
+
+# Logs & debug
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# IDE & editors
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.swp
+*.swo
+.sass-cache/
+tmp/
+temp/

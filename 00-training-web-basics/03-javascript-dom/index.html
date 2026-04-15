@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bài 03 — DOM & sự kiện</title>
+    <style>
+      /* CSS tối thiểu inline file để bài tập tập trung vào JS */
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 28rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .box {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        background: #e2e8f0;
+        margin: 1rem 0;
+      }
+      .box.dark {
+        background: #1e293b;
+        color: #f8fafc;
+      }
+      button {
+        margin-right: 0.5rem;
+        margin-top: 0.5rem;
+        padding: 0.4rem 0.8rem;
+        cursor: pointer;
+      }
+      #counter {
+        font-size: 2rem;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JavaScript trên trình duyệt</h1>
+    <p>Mở <code>app.js</code> và đọc comment — logic nằm ở đó.</p>
+
+    <section class="box" id="theme-box">
+      <h2>Đổi giao diện</h2>
+      <p>Nhấn nút để thêm/bớt class <code>dark</code> trên khối này.</p>
+      <button type="button" id="btn-toggle-theme">Bật / tắt nền tối</button>
+    </section>
+
+    <section class="box">
+      <h2>Đếm số</h2>
+      <p id="counter">0</p>
+      <button type="button" id="btn-minus">−1</button>
+      <button type="button" id="btn-plus">+1</button>
+      <button type="button" id="btn-reset">Reset</button>
+    </section>
+
+    <section class="box">
+      <h2>Ghi log sự kiện</h2>
+      <input type="text" id="input-log" placeholder="Gõ rồi thả phím..." />
+      <p id="output-log" style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748b"></p>
+    </section>
+
+    <!-- defer: chạy script sau khi HTML parse xong (an toàn cho DOM) -->
+    <script src="app.js" defer></script>
+  </body>
+</html>

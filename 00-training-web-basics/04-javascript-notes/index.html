@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bài 04 — Ghi chú mini (tổng hợp)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>Ghi chú nhanh</h1>
+        <p class="hint">Dữ liệu chỉ trong trình duyệt (refresh là mất). Bài sau: <code>03-frontend-vanilla-js</code> gọi API.</p>
+      </header>
+
+      <form id="form-note" class="form">
+        <label for="note-text">Nội dung</label>
+        <input id="note-text" type="text" autocomplete="off" placeholder="Viết ghi chú…" required />
+        <button type="submit">Thêm</button>
+      </form>
+
+      <p id="empty" class="empty hidden">Chưa có ghi chú nào.</p>
+      <ul id="list" class="list" aria-live="polite"></ul>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

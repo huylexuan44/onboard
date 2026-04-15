@@ -1,0 +1,21 @@
+/* Màu và kích thước tham chiếu giao diện YouTube (light) */
+:root {
+  --yt-bg: #ffffff;
+  --yt-page: #f9f9f9;
+  --yt-text: #0f0f0f;
+  --yt-text-secondary: #606060;
+  --yt-border: rgba(0, 0, 0, 0.1);
+  --yt-border-input: #ccc;
+  --yt-blue: #065fd4;
+  --yt-red: #ff0000;
+  --yt-search-btn: #f8f8f8;
+  --yt-hover: rgba(0, 0, 0, 0.05);
+  --yt-active-nav: #f0f0f0;
+  --yt-masthead-shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.12);
+  --rail-width: 240px;
+  --topbar-h: 56px;
+  --gap: 16px;
+  --radius-video: 12px;
+  --max-stage: 100rem;
+  font-size: 100%;
+}

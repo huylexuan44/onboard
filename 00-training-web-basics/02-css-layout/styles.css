@@ -1,0 +1,121 @@
+/*
+  Bài 02 — CSS thực tế tối thiểu
+  - Biến custom properties (--ten-bien)
+  - box-sizing để padding không làm “phình” kích thước
+  - Flexbox: căn chỉnh theo hàng/cột
+  - @media: thay đổi bố cục trên màn nhỏ
+*/
+
+/* Áp dụng cho mọi phần tử: width/height tính gồm padding + border */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Màu / khoảng cách dùng lại — đổi một chỗ, cả trang đổi theo */
+  --color-text: #0f172a;
+  --color-bg: #f1f5f9;
+  --color-card: #ffffff;
+  --color-accent: #2563eb;
+  --footer-bg: #e2e8f0;
+  --space: 1rem;
+  --radius: 0.5rem;
+  --max-width: 52rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* xếp header → main → footer theo cột */
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+/* Header: logo trái, nav phải — một hàng */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 1.5);
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space);
+}
+
+.nav a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.main {
+  flex: 1; /* đẩy footer xuống đáy khi nội dung ít */
+}
+
+.hero {
+  background: var(--color-card);
+  padding: var(--space);
+  border-radius: var(--radius);
+  margin-bottom: var(--space);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+.card {
+  flex: 1 1 12rem; /* co/giãn; tối thiểu ~12rem trước khi wrap */
+  background: var(--color-card);
+  padding: var(--space);
+  border-radius: var(--radius);
+  border: 1px solid #cbd5e1;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.footer {
+  margin-top: var(--space);
+  padding: var(--space);
+  background: var(--footer-bg);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+/* Màn hình hẹp: header xếp dọc, card full width hơn */
+@media (max-width: 40rem) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card {
+    flex: 1 1 100%;
+  }
+}

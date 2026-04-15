@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo — JS thuần</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Todo</h1>
+        <p class="sub">JavaScript thuần · API <code id="api-label"></code></p>
+      </header>
+
+      <div id="banner" class="banner hidden" role="alert"></div>
+
+      <form class="add" id="form-add" autocomplete="off">
+        <input
+          id="input-title"
+          name="title"
+          type="text"
+          placeholder="Việc cần làm…"
+          required
+        />
+        <button type="submit" class="btn primary" id="btn-add">Thêm</button>
+      </form>
+
+      <p id="loading" class="muted hidden">Đang tải…</p>
+      <p id="empty" class="muted hidden">Chưa có todo. Thêm một việc ở trên.</p>
+
+      <ul id="list" class="list" aria-live="polite"></ul>
+    </div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

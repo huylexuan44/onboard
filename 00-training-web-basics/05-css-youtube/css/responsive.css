@@ -1,0 +1,97 @@
+@media (min-width: 64rem) {
+  .watch-layout {
+    grid-template-columns: minmax(0, 1fr) 402px;
+    gap: 16px;
+    column-gap: 16px;
+  }
+}
+
+@media (max-width: 52rem) {
+  .rail {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(var(--rail-width), 88vw);
+    z-index: 400;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    padding-top: 8px;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 350;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .sidebar-state:checked ~ .app .rail {
+    transform: translateX(0);
+  }
+
+  .sidebar-state:checked ~ .app .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar__center {
+    margin: 0 4px 0 8px;
+  }
+}
+
+@media (min-width: 52.01rem) {
+  .menu-btn {
+    display: none;
+  }
+
+  .sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 40rem) {
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 8px 10px;
+    gap: 8px;
+  }
+
+  .topbar__center {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .search {
+    max-width: none;
+  }
+
+  .content {
+    padding: 16px 12px 40px;
+  }
+
+  .suggestion__thumb-wrap {
+    flex: 0 0 136px;
+    max-width: 46%;
+  }
+
+  .video-meta__title {
+    font-size: 18px;
+  }
+
+  .yt-brand__study {
+    display: none;
+  }
+}

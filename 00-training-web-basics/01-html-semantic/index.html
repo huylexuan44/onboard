@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: báo cho trình duyệt đây là HTML5 (chuẩn hiện đại). -->
+<html lang="vi">
+  <!-- lang="vi": hỗ trợ tìm kiếm, đọc màn hình, font. -->
+
+  <head>
+    <meta charset="UTF-8" />
+    <!-- charset: mã hóa ký tự tiếng Việt. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport: bắt buộc để giao diện ổn trên điện thoại. -->
+
+    <title>Bài 01 — HTML có ngữ nghĩa</title>
+  </head>
+
+  <body>
+    <!--
+      Semantic HTML: dùng thẻ mô tả *vai trò* nội dung, không chỉ <div> khắp nơi.
+      Lợi ích: SEO, accessibility (trình đọc), code dễ đọc.
+    -->
+
+    <header>
+      <h1>Trang mẫu học HTML</h1>
+      <!-- Một trang nên có đúng một h1 (tiêu đề chính). -->
+      <p>Đoạn phụ dưới tiêu đề.</p>
+    </header>
+
+    <nav aria-label="Điều hướng chính">
+      <!-- nav: khối liên kết điều hướng. aria-label giúp công cụ hỗ trợ. -->
+      <ul>
+        <li><a href="#noi-dung">Tới nội dung</a></li>
+        <li><a href="#form-mau">Tới form</a></li>
+      </ul>
+    </nav>
+
+    <main id="noi-dung">
+      <!-- main: phần nội dung chính (một trang một main). -->
+
+      <section aria-labelledby="tieu-de-section">
+        <h2 id="tieu-de-section">Một section</h2>
+        <p>Section gom nhóm nội dung cùng chủ đề.</p>
+
+        <article>
+          <h3>Bài viết / card nhỏ</h3>
+          <p><code>article</code> dùng cho khối độc lập (tin, card sản phẩm…).</p>
+        </article>
+      </section>
+
+      <section id="form-mau">
+        <h2>Form chuẩn</h2>
+        <!--
+          Luôn gắn <label for="id"> với input id — click label sẽ focus ô nhập.
+          Không dùng placeholder thay cho label (accessibility kém).
+        -->
+        <form action="#" method="get">
+          <p>
+            <label for="ho-ten">Họ tên</label><br />
+            <input id="ho-ten" name="hoTen" type="text" autocomplete="name" required />
+          </p>
+          <p>
+            <label for="email">Email</label><br />
+            <input id="email" name="email" type="email" autocomplete="email" />
+          </p>
+          <p>
+            <button type="submit">Gửi (demo — không gửi server)</button>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Bài 01 — <small>footer thường chứa bản quyền, liên hệ.</small></p>
+    </footer>
+  </body>
+</html>

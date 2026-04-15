@@ -1,0 +1,215 @@
+/* Trang xem: player, tiêu đề, hành động, kênh, mô tả */
+.video-shell {
+  width: 100%;
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #000;
+  border-radius: var(--radius-video);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-frame__play {
+  width: 68px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.video-frame__play::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-34%, -50%);
+  border-style: solid;
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.video-meta__title {
+  margin: 12px 0 6px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--yt-text);
+}
+
+.video-meta__sub {
+  margin-bottom: 10px;
+}
+
+.video-meta__stats {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--yt-text-secondary);
+}
+
+.video-meta__stats .dot {
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.video-meta__hash {
+  color: var(--yt-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.video-meta__hash:hover {
+  text-decoration: underline;
+}
+
+.engage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--yt-border);
+}
+
+.engage__group {
+  display: inline-flex;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--yt-active-nav);
+}
+
+.engage__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 18px;
+  background: var(--yt-active-nav);
+  font: 500 14px Roboto, Arial, sans-serif;
+  color: var(--yt-text);
+  cursor: pointer;
+}
+
+.engage__btn:hover {
+  background: #e5e5e5;
+}
+
+.engage__btn--join {
+  border-radius: 0;
+  padding: 0 12px 0 10px;
+  background: transparent;
+}
+
+.engage__btn--join:hover {
+  background: #e5e5e5;
+}
+
+.engage__btn--last {
+  padding: 0 12px;
+  border-left: 1px solid #ddd;
+}
+
+.engage__btn--icon {
+  min-width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.engage__btn svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.channel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--yt-border);
+}
+
+.channel__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.channel__info {
+  flex: 1;
+  min-width: 140px;
+}
+
+.channel__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.channel__subs {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--yt-text-secondary);
+}
+
+.channel__actions {
+  margin-left: auto;
+}
+
+.btn-subscribe {
+  border: none;
+  border-radius: 18px;
+  padding: 0 16px;
+  min-width: 96px;
+  height: 36px;
+  font: 500 14px Roboto, Arial, sans-serif;
+  cursor: pointer;
+  background: #0f0f0f;
+  color: #fff;
+}
+
+.btn-subscribe:hover {
+  background: #272727;
+}
+
+.description {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--yt-active-nav);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--yt-text);
+}
+
+.description p {
+  margin: 0;
+}
+
+.description code {
+  font-size: 0.9em;
+  background: #e8e8e8;
+  padding: 1px 6px;
+  border-radius: 4px;
+}

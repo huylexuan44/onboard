@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo — MVC</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        max-width: 36rem;
+        margin: 0 auto;
+        padding: 2rem 1rem 3rem;
+        color: #0f172a;
+      }
+      h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.6rem;
+      }
+      .sub {
+        margin: 0 0 1.5rem;
+        font-size: 0.9rem;
+        color: #64748b;
+      }
+      .banner {
+        padding: 0.65rem 0.85rem;
+        border-radius: 0.5rem;
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+      }
+      .add {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+      }
+      .add input {
+        flex: 1;
+        padding: 0.55rem 0.65rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+      }
+      .btn {
+        border-radius: 0.5rem;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .btn-primary {
+        background: #2563eb;
+        color: #fff;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: #64748b;
+      }
+      .btn-danger {
+        background: transparent;
+        color: #94a3b8;
+      }
+      .btn-danger:hover {
+        color: #ef4444;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+      }
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.55rem 0.65rem;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      li:last-child {
+        border-bottom: none;
+      }
+      .title {
+        flex: 1;
+        min-width: 0;
+        word-break: break-word;
+      }
+      li.done .title {
+        text-decoration: line-through;
+        color: #94a3b8;
+      }
+      .actions {
+        display: flex;
+        gap: 0.35rem;
+        flex-shrink: 0;
+      }
+      .empty {
+        color: #94a3b8;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Todo</h1>
+    <p class="sub">Spring MVC + Thymeleaf · <a th:href="@{/api/todos}">JSON API</a></p>
+
+    <div th:if="${error}" class="banner" role="alert" th:text="${error}">Lỗi</div>
+
+    <form class="add" th:action="@{/mvc/todos}" method="post">
+      <input type="text" name="title" placeholder="Việc cần làm…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary">Thêm</button>
+    </form>
+
+    <h2>LUC HELLO</h2>
+
+    <p th:if="${#lists.isEmpty(todos)}" class="empty">Chưa có todo.</p>
+
+    <ul th:if="${!#lists.isEmpty(todos)}">
+      <li th:each="todo : ${todos}" th:classappend="${todo.completed} ? 'done'">
+        <span class="title" th:text="${todo.title}">title</span>
+        <div class="actions">
+          <form
+            th:action="@{/mvc/todos/{id}/toggle(id=${todo.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <button type="submit" class="btn btn-ghost" th:text="${todo.completed} ? 'Bỏ xong' : 'Xong'">
+              Xong
+            </button>
+          </form>
+          <form
+            th:action="@{/mvc/todos/{id}/delete(id=${todo.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <button type="submit" class="btn btn-danger" aria-label="Xóa">×</button>
+          </form>
+        </div>
+      </li>
+    </ul>
+  </body>
+</html>
