@@ -1,18 +1,5 @@
-# Todo App — monorepo
 
-Nhiều backend và frontend dùng chung contract REST **`/api/todos`**. Chi tiết từng phần nằm trong **README của từng thư mục** bên dưới.
-
-**Quy ước tên thư mục:** tiền tố **`NN-`** (hai chữ số, ví dụ `01-`, `02-`) là **thứ tự gợi ý** khi đi từng bước; phần sau dấu gạch mô tả **stack / vai trò** (giống cách `00-training-web-basics` dùng `01-html-semantic` bên trong).
-
-**Các app ở root (00 → 05):** `00-training-web-basics` → `01-backend-express-basic` (Express in-memory) → `02-backend-express-typeorm` → `03-frontend-vanilla-js` → `04-frontend-angular` → `05-backend-spring`. Thư mục `onboarding/` không đánh số — vào team trước.
-
-**Thành viên mới (ưu tiên Windows):** bắt đầu từ **[onboarding/README.md](onboarding/README.md)** — checklist, cài đặt máy, Git, chạy project, xử lý lỗi thường gặp.
-
-**VS Code / Cursor + Java / Spring:** nên mở **[todoapp.code-workspace](todoapp.code-workspace)** (một folder `todoapp` + cấu hình JVM cho Language Server) hoặc mở folder repo; **`launch.json`** dùng `classPaths: ["$Auto"]`, `modulePaths: []`, và **preLaunchTask** `mvnw compile` trong `05-backend-spring`. Tránh thêm **hai** workspace folder trỏ cùng một `pom.xml` — dễ khiến JDT import trùng và mất classpath.
-
-**Sơ đồ theo từng project (Mermaid trong Markdown):** [diagrams/README.md](diagrams/README.md).
-
-## Sơ đồ monorepo (Mermaid)
+## Sơ đồ 
 
 ### 1. Project nào phụ thuộc PostgreSQL?
 
